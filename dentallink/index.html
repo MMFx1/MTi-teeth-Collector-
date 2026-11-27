@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071827">
+  <meta name="description" content="Dentallink — Employment and Alumni Forum at MTI University, 29 November 2026. Meet industry leaders, explore career opportunities and build valuable connections.">
+  <title>DENTALINK | Employment & Alumni Forum</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#071827;--navy2:#0b2238;--gold:#d9ae62;--gold2:#f4d69a;--cream:#f7f3eb;--muted:#aebdca;--teal:#24b7ad}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:var(--navy);color:#f8f7f3;font-family:"DM Sans",sans-serif;line-height:1.6;overflow-x:hidden}
+    body.is-loading{overflow:hidden}
+    a{color:inherit;text-decoration:none} button{font:inherit}
+    ::selection{background:var(--gold);color:var(--navy)}
+    .scroll-progress{position:fixed;z-index:30;top:0;left:0;width:0;height:3px;background:linear-gradient(90deg,var(--gold),#fff0bd);box-shadow:0 0 14px #d9ae6288}
+    .intro-loader{position:fixed;inset:0;z-index:50;overflow:hidden;background:radial-gradient(ellipse at 50% 46%,#173b57 0%,#0a2033 38%,#04111d 78%);display:grid;place-items:center;opacity:1;transition:opacity 1.15s cubic-bezier(.7,0,.2,1),visibility 1.15s}
+    .intro-loader:before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 30%,#d9ae6209 36%,transparent 43% 65%,#d9ae6210 72%,transparent 80%);animation:loaderOrbit 18s linear infinite}
+    .intro-loader:after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 35%,#fff0bd12 48%,#d9ae6233 50%,#fff0bd0c 52%,transparent 65%);transform:translateX(-120%);animation:lightSweep 3.8s 1s ease-in-out infinite}
+    .intro-loader.done{opacity:0;visibility:hidden;pointer-events:none}
+    .loader-grid{position:absolute;inset:0;opacity:.15;background-image:linear-gradient(#d9ae6220 1px,transparent 1px),linear-gradient(90deg,#d9ae6220 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%)}
+    .loader-beam{position:absolute;width:min(78vw,760px);height:1px;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,#d9ae62aa,#fff2c5,#d9ae62aa,transparent);box-shadow:0 0 25px #d9ae6277;animation:beamPulse 2.8s ease-in-out infinite}
+    .loader-inner{position:relative;z-index:2;text-align:center;width:min(90vw,600px);animation:loaderRise 1.3s .2s both}
+    .loader-emblem{width:116px;height:116px;margin:0 auto 27px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:58px "Playfair Display",serif;position:relative;box-shadow:0 0 0 8px #d9ae6210,0 0 45px #d9ae6233,0 0 100px #d9ae6222;animation:emblemReveal 2.4s .25s cubic-bezier(.16,1,.3,1) both}
+    .loader-emblem:before,.loader-emblem:after{content:"";position:absolute;inset:-12px;border:1px solid #d9ae62a0;border-radius:50%;animation:orbit 5s linear infinite,ringBreathe 2.8s ease-in-out infinite}
+    .loader-emblem:after{inset:-25px;border-color:#d9ae6255;border-style:dashed;animation:orbit 12s linear infinite reverse}
+    .loader-word{font:600 clamp(27px,5vw,38px) "Playfair Display",serif;letter-spacing:.25em;opacity:0;animation:wordReveal 1.2s 1.15s cubic-bezier(.16,1,.3,1) forwards}.loader-word span{color:var(--gold2)}
+    .loader-caption{font-size:9px;letter-spacing:.32em;color:#a9b8c3;margin-top:13px;text-transform:uppercase;opacity:0;animation:wordReveal 1s 1.65s ease forwards}
+    .loader-line{height:2px;width:min(260px,70vw);background:#ffffff20;margin:34px auto 0;overflow:hidden;position:relative}
+    .loader-line:after{content:"";display:block;height:100%;width:42%;background:linear-gradient(90deg,transparent,#fff1c5,var(--gold2));box-shadow:0 0 14px var(--gold);animation:loadLine 2.2s ease-in-out infinite}
+    .loader-status{margin-top:12px;color:#8095a5;font-size:9px;letter-spacing:.28em;text-transform:uppercase;opacity:0;animation:wordReveal .8s 2s ease forwards}
+    .loader-energy{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .loader-flash{position:absolute;inset:0;background:#fff8dc;opacity:0;mix-blend-mode:screen;animation:screenFlash 7s infinite}
+    .loader-spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff1bd;box-shadow:0 0 8px 3px #f3c86b,0 0 24px 8px #d9ae6255;animation:sparkFloat 3.8s ease-in-out infinite}
+    .loader-spark:nth-child(2){left:14%;top:25%;animation-delay:.5s}
+    .loader-spark:nth-child(3){left:83%;top:22%;animation-delay:1.2s}
+    .loader-spark:nth-child(4){left:19%;top:76%;animation-delay:1.8s}
+    .loader-spark:nth-child(5){left:88%;top:72%;animation-delay:.9s}
+    .loader-spark:nth-child(6){left:50%;top:13%;animation-delay:2.2s}
+    .loader-spark:nth-child(7){left:50%;top:88%;animation-delay:1.5s}
+    .loader-spark:nth-child(8){left:7%;top:52%;animation-delay:2.7s}
+    .loader-spark:nth-child(9){left:93%;top:49%;animation-delay:.2s}
+    @keyframes sparkFloat{0%,100%{opacity:.15;transform:translate3d(0,12px,0) scale(.55)}50%{opacity:1;transform:translate3d(0,-18px,0) scale(1.35)}}
+    @keyframes screenFlash{0%,12%,16%,45%,49%,100%{opacity:0}13%{opacity:.15}14%{opacity:0}46%{opacity:.24}47%{opacity:0}}
+    .loader-lightning{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9;filter:drop-shadow(0 0 8px #f4d27c) drop-shadow(0 0 22px #d9ae62)}
+    .loader-lightning path{fill:none;stroke:#fff0b8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:500;stroke-dashoffset:500;animation:boltDraw 6.2s infinite}
+    .loader-lightning path:nth-child(2){stroke:#d9ae62;stroke-width:1.2;animation-delay:2.1s}
+    @keyframes boltDraw{0%,9%,15%,100%{stroke-dashoffset:500;opacity:0}10%,13%{stroke-dashoffset:0;opacity:1}14%{opacity:.2}16%{opacity:0}}
+
+    @keyframes loadLine{0%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
+    @keyframes orbit{to{transform:rotate(360deg)}}
+    @keyframes loaderOrbit{to{transform:rotate(360deg)}}
+    @keyframes lightSweep{0%,15%{transform:translateX(-120%)}75%,100%{transform:translateX(120%)}}
+    @keyframes beamPulse{0%,100%{opacity:.35;transform:translate(-50%,-50%) scaleX(.55)}50%{opacity:1;transform:translate(-50%,-50%) scaleX(1)}}
+    @keyframes ringBreathe{0%,100%{opacity:.4;scale:.97}50%{opacity:1;scale:1.04}}
+    @keyframes emblemReveal{0%{opacity:0;transform:scale(.35) rotate(-35deg);filter:blur(10px)}65%{opacity:1;transform:scale(1.12) rotate(8deg);filter:blur(0)}100%{transform:scale(1) rotate(0)}}
+    @keyframes wordReveal{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+    @keyframes loaderRise{from{opacity:0;transform:translateY(28px) scale(.94)}to{opacity:1;transform:none}}
+    .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-left{opacity:0;transform:translateX(-34px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+    .reveal-left.visible{opacity:1;transform:none}
+    .reveal-right{opacity:0;transform:translateX(34px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+    .reveal-right.visible{opacity:1;transform:none}
+    .delay-1{transition-delay:.12s}.delay-2{transition-delay:.24s}.delay-3{transition-delay:.36s}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal,.reveal-left,.reveal-right{opacity:1;transform:none}.intro-loader{transition-duration:.2s}}
+    .shell{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topbar{position:fixed;top:0;left:0;width:100%;z-index:20;border-bottom:1px solid #ffffff14;background:#06152270;backdrop-filter:blur(16px);transition:background .35s ease,box-shadow .35s ease}
+    .topbar.scrolled{background:#061522ed;box-shadow:0 10px 35px #0003}
+    nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.16em;font-size:15px}
+    .brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia;font-size:22px}
+    .navlinks{display:flex;gap:30px;color:#d5dce1;font-size:13px}.navlinks a{position:relative;transition:color .25s}.navlinks a:after{content:"";position:absolute;left:0;bottom:-9px;width:0;height:1px;background:var(--gold);transition:width .3s}.navlinks a:hover,.navlinks a.active{color:var(--gold2)}.navlinks a:hover:after,.navlinks a.active:after{width:100%}
+    .nav-cta,.btn{border:1px solid var(--gold);padding:11px 19px;border-radius:999px;color:var(--gold2);font-size:13px;font-weight:700;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:transparent;cursor:pointer}
+    .nav-cta:hover,.btn:hover{background:var(--gold);color:var(--navy);transform:translateY(-2px)}
+    .hero{min-height:790px;position:relative;display:flex;align-items:center;overflow:hidden;padding:130px 0 80px;background:radial-gradient(ellipse at 76% 48%,#173a55 0,transparent 42%),linear-gradient(120deg,#061522 10%,#0b2439 70%,#071827)}
+    .hero-content>*{animation:heroEnter .85s both}.hero-content>*:nth-child(1){animation-delay:.12s}.hero-content>*:nth-child(2){animation-delay:.25s}.hero-content>*:nth-child(3){animation-delay:.4s}.hero-content>*:nth-child(4){animation-delay:.55s}.hero-content>*:nth-child(5){animation-delay:.68s}.hero-content>*:nth-child(6){animation-delay:.8s}
+    @keyframes heroEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .hero-glow{position:absolute;width:440px;height:440px;border-radius:50%;right:4%;top:18%;background:#d9ae620b;filter:blur(2px);animation:glowPulse 7s ease-in-out infinite alternate;pointer-events:none}
+    @keyframes glowPulse{to{transform:scale(1.22);opacity:.55}}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#061522 4%,#061522e8 42%,#06152230 100%),radial-gradient(ellipse at 78% 48%,#d9ae6224 0%,#24b7ad12 28%,transparent 58%);opacity:.72}
+    .hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 24%,#d9ae621c 0 1px,transparent 2px),radial-gradient(circle at 38% 78%,#d9ae6222 0 1px,transparent 2px);background-size:70px 70px,95px 95px}
+    .hero-content{position:relative;z-index:1;max-width:690px}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold2);font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:38px;height:1px;background:var(--gold)}
+    h1{font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(54px,8vw,100px);line-height:.98;letter-spacing:-.045em;margin:24px 0 18px}
+    h1 span{color:var(--gold2);font-style:italic}
+    .hero-sub{font-size:clamp(17px,2vw,21px);color:#d7e0e7;max-width:590px;margin:0 0 30px}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:22px;margin:34px 0;color:#e8e9e7;font-size:14px}
+    .meta-item{display:flex;align-items:center;gap:10px}.meta-icon{color:var(--gold);font-size:19px}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}.btn.primary{background:var(--gold);color:#071827}.btn.secondary{border-color:#ffffff55;color:white}
+    .hero-note{font-size:11px;color:#9eafbd;margin-top:18px;letter-spacing:.06em}
+    .section{padding:100px 0}.section.light{background:var(--cream);color:var(--navy)}
+    .section-kicker{color:#b88b43;text-transform:uppercase;letter-spacing:.22em;font-size:11px;font-weight:700}
+    h2{font:600 clamp(34px,5vw,52px)/1.12 "Playfair Display",serif;margin:12px 0 16px;letter-spacing:-.025em}
+    .lead{color:#657482;max-width:650px;font-size:16px}
+    .overview-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:65px;align-items:center}
+    .poster-frame{position:relative;max-width:390px;margin:auto;width:100%}
+    .emblem-card{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:4/5;border:1px solid #d9ae6266;border-radius:12px;background:radial-gradient(ellipse at 50% 38%,#1c4960 0%,#0d293d 42%,#071827 78%);box-shadow:0 30px 70px #06152240;display:grid;place-items:center}
+    .emblem-card:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(#d9ae6214 1px,transparent 1px),linear-gradient(90deg,#d9ae6214 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 76%)}
+    .emblem-card:after{content:"";position:absolute;inset:12px;border:1px solid #e3c17e66;border-radius:6px;pointer-events:none}
+    .emblem-orbit{position:absolute;width:72%;aspect-ratio:1;border:1px solid #d9ae6255;border-radius:50%;animation:emblemSpin 24s linear infinite}
+    .emblem-orbit:before,.emblem-orbit:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 16px #f4d69a;top:13%;left:16%}
+    .emblem-orbit:after{width:5px;height:5px;top:auto;left:auto;right:9%;bottom:22%;background:var(--teal);box-shadow:0 0 16px #24b7ad}
+    .emblem-orbit.orbit-two{width:91%;border-style:dashed;border-color:#ffffff20;animation-duration:38s;animation-direction:reverse}
+    .emblem-orbit.orbit-three{width:58%;border-color:#24b7ad55;animation-duration:18s;animation-direction:reverse}
+    @keyframes emblemSpin{to{transform:rotate(360deg)}}
+    .tooth-symbol{width:36%;max-width:150px;overflow:visible;filter:drop-shadow(0 0 18px #d9ae6255);animation:toothFloat 4.5s ease-in-out infinite}
+    .tooth-symbol path{fill:#f6e8c5;stroke:#fff8e8;stroke-width:2}
+    .tooth-symbol .tooth-groove{fill:none;stroke:#b88b43;stroke-width:3;stroke-linecap:round;opacity:.8}
+    @keyframes toothFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-9px) scale(1.025)}}
+    .emblem-caption{position:absolute;bottom:9%;z-index:1;text-align:center;display:grid;gap:5px}
+    .emblem-caption strong{font:600 25px "Playfair Display",serif;letter-spacing:.18em;color:#fff}
+    .emblem-caption small{font-size:9px;letter-spacing:.22em;color:#b8c6cf}
+    .emblem-caption span{font-size:9px;letter-spacing:.25em;color:var(--gold2);text-transform:uppercase}
+    @media(prefers-reduced-motion:reduce){.emblem-orbit,.tooth-symbol{animation:none!important}}
+    .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}
+    .pill{border:1px solid #d9ae6266;color:#a47a37;padding:8px 13px;border-radius:99px;font-size:12px;font-weight:600}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+    .feature{padding:27px 24px;border:1px solid #d8d0c2;border-radius:12px;background:#fffaf2}
+    .feature-icon{font-size:25px;color:#b88b43}.feature h3{font-size:16px;margin:14px 0 6px}.feature p{font-size:13px;color:#6d7880;margin:0}
+    .calendar-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:40px}
+    .calendar{background:#0c2439;border:1px solid #d9ae6255;border-radius:18px;padding:27px;box-shadow:0 20px 55px #0002}
+    .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.cal-month{font:600 24px "Playfair Display",serif}.cal-year{color:var(--gold2);font-size:13px;letter-spacing:.12em}
+    .week,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:8px}
+    .week{color:#9baab5;font-size:11px;margin-bottom:12px}.day{height:42px;display:grid;place-items:center;color:#dce3e8;border-radius:50%;font-size:13px}
+    .day.muted{color:#536574}.day.event{background:var(--gold);color:#081827;font-weight:800;box-shadow:0 0 0 5px #d9ae6220}
+    .cal-caption{border-top:1px solid #ffffff20;margin-top:22px;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:12px;color:#c0cbd3}
+    .cal-caption strong{color:var(--gold2);font-size:14px}
+    .calendar-copy .lead{color:#aebdca}.calendar-copy h2{color:#fff}
+    .date-card{display:flex;align-items:center;gap:16px;margin:26px 0;padding:17px 20px;border-left:2px solid var(--gold);background:#ffffff08}
+    .date-big{font:600 35px "Playfair Display",serif;color:var(--gold2);line-height:1}.date-small{font-size:11px;letter-spacing:.14em;color:#b6c3cc}
+    .schedule-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:35px}
+    .schedule{display:grid;gap:12px}
+    .agenda-row{display:grid;grid-template-columns:150px 1fr auto auto;gap:22px;align-items:center;background:#fff;border:1px solid #e7dfd2;border-radius:12px;padding:20px 23px;transition:.2s}
+    .agenda-row:hover{transform:translateX(4px);box-shadow:0 12px 25px #15283b12}
+    .time{color:#9d7136;font-weight:700;font-size:13px;white-space:nowrap}
+    .agenda-row h3{font-size:15px;margin:0 0 4px;color:#152b3c}.agenda-row p{font-size:12px;color:#71808a;margin:0}
+    .agenda-tag{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:#9a7948;border:1px solid #e5d6bd;border-radius:50px;padding:7px 10px;white-space:nowrap}
+    .reminder-btn{border:1px solid #d9ae6280;border-radius:999px;background:#fffaf2;color:#8c642b;padding:8px 12px;font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer;transition:.2s}.reminder-btn:hover{background:#d9ae62;color:#071827;transform:translateY(-1px)}
+    .agenda-note{font-size:12px;color:#77838b;margin-top:18px}
+    .sponsors{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:42px}
+    .sponsor{background:#0b2238;border:1px solid #ffffff1b;border-radius:14px;padding:30px 25px;min-height:195px;display:flex;flex-direction:column;justify-content:space-between}
+    .sponsor-logo{font-weight:700;font-size:27px;letter-spacing:-.04em}.sponsor:nth-child(1) .sponsor-logo{color:#26b9b0}.sponsor:nth-child(2) .sponsor-logo{color:#f1f0e8}.sponsor:nth-child(3) .sponsor-logo{color:#dce4ed;font-family:"Playfair Display",serif;font-size:34px}
+    .sponsor small{font-size:9px;letter-spacing:.16em;color:#9eacb7}.sponsor p{color:#b7c3cb;font-size:13px;margin:18px 0 0}
+    .cta-band{padding:65px 0;background:linear-gradient(110deg,#0e2c44,#071827);border-top:1px solid #d9ae6244;border-bottom:1px solid #d9ae6244;text-align:center}
+    .cta-band h2{margin:0 0 12px}.cta-band p{color:#b9c7d0;margin:0 0 25px}
+    footer{padding:32px 0 20px;color:#8fa0ad;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{color:#e6e9e9;letter-spacing:.14em;font-weight:700}.powered-by{margin-top:24px;padding-top:16px;border-top:1px solid #ffffff18;text-align:center;color:#c7b185;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+    @media(max-width:800px){.navlinks{display:none}.hero{min-height:740px}.hero:before{background:linear-gradient(90deg,#061522f5 0%,#061522d9 60%,#06152270 100%),radial-gradient(ellipse at 78% 45%,#d9ae6226 0%,#24b7ad12 32%,transparent 62%);opacity:.8}.overview-grid,.calendar-wrap{grid-template-columns:1fr;gap:40px}.poster-frame{max-width:300px}.feature-grid{grid-template-columns:1fr}.sponsors{grid-template-columns:1fr}.schedule-head{display:block}.agenda-row{grid-template-columns:1fr;gap:7px}.agenda-tag{justify-self:start}.section{padding:75px 0}}
+    @media(max-width:480px){.shell{width:min(100% - 30px,1160px)}nav{height:70px}.brand{font-size:12px}.nav-cta{padding:9px 13px;font-size:11px}.hero{padding-top:115px}.hero-meta{gap:13px;flex-direction:column}.hero-actions .btn{width:100%}.calendar{padding:18px}.day{height:36px}.cal-caption{align-items:flex-start;flex-direction:column}.footer-inner{flex-direction:column;align-items:flex-start}.loader-emblem{width:94px;height:94px;font-size:48px}.loader-actions{flex-direction:column;gap:15px}.enter-button{padding:14px 20px}.loader-caption{font-size:8px;letter-spacing:.2em}}
+  </style>
+</head>
+<body class="is-loading">
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="intro-loader" id="introLoader" aria-label="DENTALINK cinematic introduction">
+  <div class="loader-grid"></div><div class="loader-beam"></div>
+  <div class="loader-energy" aria-hidden="true">
+    <div class="loader-flash"></div>
+    <i class="loader-spark" style="left:8%;top:18%"></i><i class="loader-spark"></i><i class="loader-spark"></i>
+    <i class="loader-spark"></i><i class="loader-spark"></i><i class="loader-spark"></i>
+    <i class="loader-spark"></i><i class="loader-spark"></i><i class="loader-spark"></i>
+    <svg class="loader-lightning" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M170 0 L195 92 L164 125 L214 188 L188 236 L238 292"/>
+      <path d="M820 0 L785 82 L824 126 L770 188 L804 236 L752 302"/>
+    </svg>
+  </div>
+  <div class="loader-inner">
+    <div class="loader-emblem">D</div>
+    <div class="loader-word">DENTAL<span>INK</span></div>
+    <div class="loader-caption">MTI Faculty of Oral & Dental Medicine</div>
+    <div class="loader-line"></div>
+    <div class="loader-status">Connecting talent · Industry · Opportunity</div>
+  </div>
+</div>
+<header class="topbar">
+  <nav class="shell">
+    <a class="brand" href="#home"><span class="brand-mark">D</span><span>DENTALINK <small style="display:block;font-size:8px;letter-spacing:.24em;color:#b5c2cc;font-weight:500">MTI DENTISTRY</small></span></a>
+    <div class="navlinks"><a href="#about">About</a><a href="#calendar">Event date</a><a href="#agenda">Agenda</a><a href="#sponsors">Partners</a></div>
+    <a class="nav-cta" href="#agenda">Explore agenda ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="shell"><div class="hero-content">
+      <div class="eyebrow">MTI Faculty of Oral & Dental Medicine</div>
+      <h1>DENTAL<span>INK</span><br><span style="font-size:.48em;letter-spacing:.01em;font-style:normal;color:#fff">Employment & Alumni Forum</span></h1>
+      <p class="hero-sub">Shaping futures. Building careers. A meeting point for dental talent, industry leaders and new professional opportunities.</p>
+      <div class="hero-meta">
+        <div class="meta-item"><span class="meta-icon">◷</span> Sunday, 29 November 2026</div>
+        <div class="meta-item"><span class="meta-icon">⌖</span> MTI University</div>
+      </div>
+      <div class="hero-actions"><a class="btn primary" href="#calendar">View event details <span>→</span></a><button class="btn secondary" id="addCalendar">＋ Add to calendar</button></div>
+      <div class="hero-note">MEET INDUSTRY LEADERS · EXPLORE CAREER OPPORTUNITIES · BUILD CONNECTIONS</div>
+    </div></div>
+  </section>
+
+  <section class="section light" id="about">
+    <div class="shell overview-grid">
+      <div class="reveal-left">
+        <div class="section-kicker">The event</div>
+        <h2>From graduation<br>to greater opportunities.</h2>
+        <p class="lead">DENTALINK brings the dental community closer to the professional world. The Employment and Alumni Forum is designed to connect students and graduates with companies, experienced speakers and career pathways across dentistry.</p>
+        <div class="pill-row"><span class="pill">Career connections</span><span class="pill">Alumni community</span><span class="pill">Industry insights</span></div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">♧</div><h3>Meet industry leaders</h3><p>Connect with professionals and representatives from the dental industry.</p></article>
+          <article class="feature"><div class="feature-icon">▱</div><h3>Explore careers</h3><p>Discover opportunities and learn about different career directions.</p></article>
+          <article class="feature"><div class="feature-icon">✧</div><h3>Build connections</h3><p>Grow your professional network and exchange valuable insights.</p></article>
+        </div>
+      </div>
+      <div class="poster-frame reveal-right" role="img" aria-label="Animated DENTALINK dental emblem with orbiting network accents"><div class="emblem-card"><div class="emblem-orbit orbit-one"></div><div class="emblem-orbit orbit-two"></div><div class="emblem-orbit orbit-three"></div><svg class="tooth-symbol" viewBox="0 0 160 180" aria-hidden="true"><path d="M80 17c-14-11-35-11-48-1C17 27 19 49 24 69c4 17 9 31 15 47 5 13 8 30 18 39 6 5 12 1 15-7l8-25 8 25c3 8 9 12 15 7 10-9 13-26 18-39 6-16 11-30 15-47 5-20 7-42-8-53-13-10-34-10-48 1Z"/><path class="tooth-groove" d="M52 42c8-7 18-8 28-3m28 3c-8-7-18-8-28-3m0 0v42"/></svg><div class="emblem-caption"><span>MTI Oral &amp; Dental Medicine</span><strong>DENTALINK</strong><small>CONNECT · GROW · SMILE</small></div></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="calendar">
+    <div class="shell calendar-wrap">
+      <div class="calendar-copy reveal-left">
+        <div class="section-kicker reveal">Save the date</div>
+        <h2 class="reveal">Mark your calendar.</h2>
+        <p class="lead reveal">Join us for a full day of learning, networking and career opportunities at MTI University.</p>
+        <div class="date-card"><div class="date-big">29</div><div><div style="font-weight:700;color:#fff">NOVEMBER 2026</div><div class="date-small">SUNDAY · EVENT DAY</div></div></div>
+        <button class="btn primary" id="addCalendar2">＋ Add event to calendar</button>
+      </div>
+      <div class="calendar reveal-right" aria-label="November 2026 calendar">
+        <div class="cal-head"><div class="cal-month">November</div><div class="cal-year">2026</div></div>
+        <div class="week"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+        <div class="days">
+          <span class="day muted"> </span><span class="day muted"> </span><span class="day muted"> </span><span class="day muted"> </span><span class="day muted"> </span><span class="day muted"> </span><span class="day">1</span>
+          <span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span><span class="day">8</span>
+          <span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span><span class="day">13</span><span class="day">14</span><span class="day">15</span>
+          <span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span>
+          <span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span><span class="day event" title="DENTALINK event">29</span>
+          <span class="day">30</span><span class="day muted"> </span><span class="day muted"> </span><span class="day muted"> </span><span class="day muted"> </span><span class="day muted"> </span><span class="day muted"> </span>
+        </div>
+        <div class="cal-caption"><span><strong>29 NOV</strong> · DENTALINK Employment & Alumni Forum</span><span>09:00 AM – 03:00 PM</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="agenda">
+    <div class="shell">
+      <div class="schedule-head reveal"><div><div class="section-kicker reveal">Plan your day</div><h2 class="reveal">Event agenda</h2><p class="lead reveal">A day of inspiring talks, practical learning and opportunities to connect.</p></div><span class="pill">Sunday · 29 November 2026</span></div>
+      <div class="schedule">
+        <article class="agenda-row reveal" style="transition-delay:0.00s" data-start="0700" data-end="0730"><div class="time">09:00 – 09:30</div><div><h3>Opening & Registration</h3><p>Welcome attendees and start the forum.</p></div><span class="agenda-tag">Opening</span><button class="reminder-btn" type="button" aria-label="Add a calendar reminder">＋ Reminder</button></article>
+        <article class="agenda-row reveal" style="transition-delay:0.07s" data-start="0730" data-end="0745"><div class="time">09:30 – 09:45</div><div><h3>Dean’s Speech</h3><p>Dr. Mahmoud Al Refai · Dean of Faculty of Oral and Dental Medicine.</p></div><span class="agenda-tag">Welcome address</span><button class="reminder-btn" type="button" aria-label="Add a calendar reminder">＋ Reminder</button></article>
+        <article class="agenda-row reveal" style="transition-delay:0.14s" data-start="0745" data-end="0800"><div class="time">09:45 – 10:00</div><div><h3>We’re Hiring at Kulzer!</h3><p>Explore the latest job openings.</p></div><span class="agenda-tag">Career opportunity</span><button class="reminder-btn" type="button" aria-label="Add a calendar reminder">＋ Reminder</button></article>
+        <article class="agenda-row reveal" style="transition-delay:0.21s" data-start="0800" data-end="0830"><div class="time">10:00 – 10:30</div><div><h3>Smart Selection in Restorative Dentistry: Exploring Modern Materials</h3><p>Dr. Sarah Afifi · Lecturer of Operative Dentistry, MTI University.</p></div><span class="agenda-tag">Lecture</span><button class="reminder-btn" type="button" aria-label="Add a calendar reminder">＋ Reminder</button></article>
+        <article class="agenda-row reveal" style="transition-delay:0.28s" data-start="0830" data-end="0900"><div class="time">10:30 – 11:00</div><div><h3>Entrepreneurial Skills for Dentistry</h3><p>Dr. Nasser Husein · Professor of Fixed Prosthodontics, MTI University. How to build and manage a successful practice.</p></div><span class="agenda-tag">Career talk</span><button class="reminder-btn" type="button" aria-label="Add a calendar reminder">＋ Reminder</button></article>
+        <article class="agenda-row reveal" style="transition-delay:0.35s" data-start="0920" data-end="1000"><div class="time">11:20 – 12:00</div><div><h3>Beyond the Crown</h3><p>Dr. Esraa El Sayed · The digital workflow for a single crown, from intraoral scanning to final restoration (Exocad live demonstration).</p></div><span class="agenda-tag">Live demo</span><button class="reminder-btn" type="button" aria-label="Add a calendar reminder">＋ Reminder</button></article>
+        <article class="agenda-row reveal" style="transition-delay:0.35s" data-start="1000" data-end="1100"><div class="time">12:00 – 13:00</div><div><h3>Mastering the Art of Natural-Looking Anterior Composites</h3><p>Prof. Asmaa Yassin · Professor of Conservative Dentistry, Cairo University.</p></div><span class="agenda-tag">Lecture</span><button class="reminder-btn" type="button" aria-label="Add a calendar reminder">＋ Reminder</button></article>
+        <article class="agenda-row reveal" style="transition-delay:0.35s" data-start="1100" data-end="1300"><div class="time">13:00 – 15:00</div><div><h3>Hands-on Workshop</h3><p>Mastering the Art of Natural-Looking Anterior Composites.</p></div><span class="agenda-tag">Workshop</span><button class="reminder-btn" type="button" aria-label="Add a calendar reminder">＋ Reminder</button></article>
+      </div>
+      <p class="agenda-note">Agenda times and speaker details are presented from the supplied event agenda. The 11:20 AM start for “Beyond the Crown” is formatted from the overlapping/unclear time printed in the reference image; please confirm with the organizers.</p>
+    </div>
+  </section>
+
+  <section class="section" id="sponsors">
+    <div class="shell">
+      <div class="section-kicker reveal">With our partners</div>
+      <h2 class="reveal">Our sponsors</h2>
+      <p class="lead reveal">We are grateful to the organizations supporting connections, learning and professional growth in the dental community.</p>
+      <div class="sponsors">
+        <article class="sponsor reveal" style="transition-delay:0.00s"><div><div class="sponsor-logo">EgyptOrtho</div><small>DENTAL & ORTHODONTIC COMMUNITY</small></div><p>Supporting the dental community and professional connections.</p></article>
+        <article class="sponsor reveal" style="transition-delay:0.12s"><div><div class="sponsor-logo">● KULZER</div><small>MITSUI CHEMICALS GROUP</small></div><p>Dental materials and solutions, with career opportunities featured in the event agenda.</p></article>
+        <article class="sponsor reveal" style="transition-delay:0.24s"><div><div class="sponsor-logo">SG</div><small>SCIENTIFIC GATE</small></div><p>A supporting partner of the DENTALINK Employment and Alumni Forum.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="cta-band"><div class="shell"><div class="section-kicker">Your next connection starts here</div><h2>Shape your future with DENTALINK.</h2><p>Sunday, 29 November 2026 · MTI University</p><button class="btn primary" id="addCalendar3">＋ Save the event</button></div></section>
+</main>
+<footer><div class="shell footer-inner"><div class="footer-brand">DENTALINK <span style="color:var(--gold)">×</span> MTI DENTISTRY</div><div>Employment & Alumni Forum · 29 November 2026</div><div>© 2026 MTI University</div></div><div class="shell powered-by">Powered by MMF</div></footer>
+<script>
+function downloadCalendar(){
+ const event = [
+ "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DENTALINK//Employment and Alumni Forum//EN","CALSCALE:GREGORIAN",
+ "BEGIN:VEVENT","UID:dentallink-20261129@mti-dentistry.com","DTSTAMP:20261127T120000Z",
+ "DTSTART:20261129T070000Z","DTEND:20261129T130000Z",
+ "SUMMARY:DENTALINK - Employment and Alumni Forum","LOCATION:MTI University",
+ "DESCRIPTION:Meet industry leaders, explore career opportunities and build valuable connections.",
+ "END:VEVENT","END:VCALENDAR"].join("\\r\\n");
+ const blob = new Blob([event],{type:"text/calendar;charset=utf-8"});
+ const url = URL.createObjectURL(blob); const a=document.createElement("a"); a.href=url; a.download="DENTALINK-Event-29-Nov-2026.ics"; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+["addCalendar","addCalendar2","addCalendar3"].forEach(id=>document.getElementById(id).addEventListener("click",downloadCalendar));
+
+function escapeIcs(value){return value.replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");}
+function downloadActivityReminder(button){
+ const row=button.closest(".agenda-row");
+ const title=row.querySelector("h3").textContent.trim();
+ const details=row.querySelector("p")?.textContent.trim()||"DENTALINK event activity";
+ const start=row.dataset.start,end=row.dataset.end;
+ const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+ const event=[
+  "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DENTALINK//Event Reminder//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH",
+  "BEGIN:VEVENT",`UID:dentallink-${start}-${slug}@mti-dentistry.com`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")}`,
+  `DTSTART:20261129T${start}00Z`,`DTEND:20261129T${end}00Z`,`SUMMARY:${escapeIcs(title)}`,
+  `DESCRIPTION:${escapeIcs(details + " | DENTALINK Employment & Alumni Forum")}`,"LOCATION:MTI University",
+  "BEGIN:VALARM","TRIGGER:-PT15M","ACTION:DISPLAY",`DESCRIPTION:${escapeIcs(title)} starts in 15 minutes`,"END:VALARM",
+  "END:VEVENT","END:VCALENDAR"
+ ].join("\r\n");
+ const url=URL.createObjectURL(new Blob([event],{type:"text/calendar;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download=`DENTALINK-${slug}-reminder.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+document.querySelectorAll(".reminder-btn").forEach(button=>button.addEventListener("click",()=>downloadActivityReminder(button)));
+
+const loader=document.getElementById("introLoader");
+let introClosed=false, soundStarted=false, audioContext=null;
+
+function playIntroSound(){
+  if(soundStarted)return;
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  try{
+    audioContext=new AudioCtx();
+    const ctx=audioContext;
+    const startAudio=()=>{
+      if(soundStarted)return;
+      soundStarted=true;
+      const master=ctx.createGain();
+      master.gain.setValueAtTime(.0001,ctx.currentTime);
+      master.gain.exponentialRampToValueAtTime(.2,ctx.currentTime+.2);
+      master.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+3.1);
+      master.connect(ctx.destination);
+
+      // Cinematic airy whoosh.
+      const length=Math.floor(ctx.sampleRate*2.7);
+      const buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+      for(let i=0;i<length;i++){const fade=Math.sin(Math.PI*i/length);data[i]=(Math.random()*2-1)*fade;}
+      const noise=ctx.createBufferSource();noise.buffer=buffer;
+      const filter=ctx.createBiquadFilter();filter.type="lowpass";
+      filter.frequency.setValueAtTime(160,ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(2800,ctx.currentTime+1.25);
+      filter.frequency.exponentialRampToValueAtTime(260,ctx.currentTime+2.65);
+      const noiseGain=ctx.createGain();
+      noiseGain.gain.setValueAtTime(.0001,ctx.currentTime);
+      noiseGain.gain.exponentialRampToValueAtTime(.38,ctx.currentTime+.65);
+      noiseGain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+2.65);
+      noise.connect(filter);filter.connect(noiseGain);noiseGain.connect(master);noise.start();
+
+      // Bright confirmation chimes, timed with the logo reveal.
+      [523.25,659.25,783.99,1046.5].forEach((freq,i)=>{
+        const at=ctx.currentTime+.7+i*.2,osc=ctx.createOscillator(),gain=ctx.createGain();
+        osc.type="sine";osc.frequency.setValueAtTime(freq,at);
+        gain.gain.setValueAtTime(.0001,at);
+        gain.gain.exponentialRampToValueAtTime(.17,at+.04);
+        gain.gain.exponentialRampToValueAtTime(.0001,at+1.3);
+        osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+1.35);
+      });
+      setTimeout(()=>ctx.close(),3700);
+    };
+    if(ctx.state==="running")startAudio();
+    else ctx.resume().then(()=>{if(ctx.state==="running")startAudio();}).catch(()=>{});
+  }catch(e){/* Browser audio permissions may require a user gesture. */}
+}
+
+// Try sound automatically. If the browser blocks autoplay, start it on the
+// visitor's first natural tap/key interaction; no extra intro button is shown.
+playIntroSound();
+const unlockIntroSound=()=>{
+  if(!soundStarted){
+    if(audioContext && audioContext.state==="suspended"){
+      audioContext.close().catch(()=>{});
+      audioContext=null;
+    }
+    playIntroSound();
+  }
+  window.removeEventListener("pointerdown",unlockIntroSound);
+  window.removeEventListener("keydown",unlockIntroSound);
+};
+window.addEventListener("pointerdown",unlockIntroSound,{once:true,passive:true});
+window.addEventListener("keydown",unlockIntroSound,{once:true});
+
+function closeIntro(){
+  if(introClosed)return;
+  introClosed=true;
+  loader.classList.add("done");
+  document.body.classList.remove("is-loading");
+}
+// Let the full logo / lightning sequence play, then reveal the site automatically.
+window.addEventListener("load",()=>setTimeout(closeIntro,5600));
+setTimeout(closeIntro,7200);
+
+const revealObserver=new IntersectionObserver((entries,observer)=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target);}});
+},{threshold:.12,rootMargin:"0px 0px -35px 0px"});
+document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(el=>revealObserver.observe(el));
+
+const topbar=document.querySelector(".topbar"),progress=document.getElementById("scrollProgress");
+const updateScroll=()=>{
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ progress.style.width=(max>0?(window.scrollY/max)*100:0)+"%";
+ topbar.classList.toggle("scrolled",window.scrollY>24);
+};
+window.addEventListener("scroll",updateScroll,{passive:true});updateScroll();
+
+const sections=[...document.querySelectorAll("main section[id]")];
+const navItems=[...document.querySelectorAll(".navlinks a")];
+const sectionObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){navItems.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+entry.target.id));}});
+},{rootMargin:"-35% 0px -55% 0px"});
+sections.forEach(section=>sectionObserver.observe(section));
+
+// Subtle premium UI sound on every interactive control / clickable icon.
+let uiAudioContext=null;
+function playUiTapSound(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  try{
+    if(!uiAudioContext || uiAudioContext.state==="closed")uiAudioContext=new AudioCtx();
+    const ctx=uiAudioContext;
+    const makeSound=()=>{
+      const now=ctx.currentTime;
+      const master=ctx.createGain();
+      master.gain.setValueAtTime(.0001,now);
+      master.gain.exponentialRampToValueAtTime(.095,now+.008);
+      master.gain.exponentialRampToValueAtTime(.0001,now+.19);
+      master.connect(ctx.destination);
+
+      // Short glassy tap with a warm low transient.
+      const click=ctx.createOscillator(),clickGain=ctx.createGain();
+      click.type="sine";
+      click.frequency.setValueAtTime(1050,now);
+      click.frequency.exponentialRampToValueAtTime(620,now+.075);
+      clickGain.gain.setValueAtTime(.0001,now);
+      clickGain.gain.exponentialRampToValueAtTime(.65,now+.006);
+      clickGain.gain.exponentialRampToValueAtTime(.0001,now+.095);
+      click.connect(clickGain);clickGain.connect(master);
+      click.start(now);click.stop(now+.1);
+
+      const sparkle=ctx.createOscillator(),sparkleGain=ctx.createGain();
+      sparkle.type="triangle";
+      sparkle.frequency.setValueAtTime(1568,now+.018);
+      sparkle.frequency.exponentialRampToValueAtTime(1175,now+.13);
+      sparkleGain.gain.setValueAtTime(.0001,now+.018);
+      sparkleGain.gain.exponentialRampToValueAtTime(.22,now+.03);
+      sparkleGain.gain.exponentialRampToValueAtTime(.0001,now+.16);
+      sparkle.connect(sparkleGain);sparkleGain.connect(master);
+      sparkle.start(now+.018);sparkle.stop(now+.17);
+    };
+    if(ctx.state==="suspended")ctx.resume().then(makeSound).catch(()=>{});
+    else makeSound();
+  }catch(e){/* Sound remains optional on browsers without Web Audio support. */}
+}
+
+document.addEventListener("click",event=>{
+  const target=event.target instanceof Element ? event.target : null;
+  if(!target)return;
+  const control=target.closest('button,a,[role="button"],[role="link"],input[type="button"],input[type="submit"],summary,[onclick],[tabindex]:not([tabindex="-1"]),.clickable,[data-action]');
+  if(control && !control.hasAttribute("disabled") && control.getAttribute("aria-disabled")!=="true"){
+    playUiTapSound();
+  }
+},true);
+</script>
+</body>
+</html>
